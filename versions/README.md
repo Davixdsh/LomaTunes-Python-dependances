@@ -7,6 +7,15 @@ repository, one immutable set per folder/tag, for example:
 versions/windows-x64-cpython3.12.10-2026.12.15/
 ```
 
+Published sets:
+
+- `python-runtime-3.12.10-1/` — CPython 3.12.10 embeddable x64 plus the
+  pinned Python libraries of the current LomaTunes Windows installer,
+  published as the GitHub Release
+  [python-runtime-3.12.10-1](https://github.com/Davixdsh/LomaTunes-Python-dependances/releases/tag/python-runtime-3.12.10-1).
+  See the folder's README for the payload URL, size, SHA-256, and extraction
+  layout.
+
 Rules:
 
 - Never overwrite or delete a published version. Older LomaTunes installers

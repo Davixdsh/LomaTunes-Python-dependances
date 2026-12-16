@@ -6,8 +6,8 @@ LomaTunes for Windows.
 ## Purpose
 
 The LomaTunes Windows installer is large mainly because it embeds CPython
-and its Python libraries. This repository will hold fixed, versioned copies
-of those Python dependencies so a future smaller online installer can
+and its Python libraries. This repository holds fixed, versioned copies
+of those Python dependencies so a smaller online installer can
 download exactly the versions it was built for, verify their SHA-256 hashes,
 and install them locally.
 
@@ -17,7 +17,7 @@ not break.
 
 ## Scope
 
-Included here, when published:
+Included here:
 
 - CPython embeddable runtime for Windows x64 (currently 3.12.10 in
   LomaTunes Windows).
@@ -35,6 +35,20 @@ Not included here:
   stand-alone offering.
 - LomaTunes application code. That lives in the LomaTunes app repository.
 - Secrets, tokens, cookies, or credentials of any kind.
+
+## Published sets
+
+| Set | Payload | Size | SHA-256 |
+| --- | --- | --- | --- |
+| `python-runtime-3.12.10-1` | [lomatunes-python-runtime-3.12.10-1-windows-x64.zip](https://github.com/Davixdsh/LomaTunes-Python-dependances/releases/download/python-runtime-3.12.10-1/lomatunes-python-runtime-3.12.10-1-windows-x64.zip) | 21,337,216 bytes | `38ce843861fd9041708675ea0237ef49157be854cae3ed8525525cda06217871` |
+
+Each set is published as a GitHub Release with an immutable tag, a manifest
+under `manifests/`, and a folder under `versions/` describing its contents
+and extraction layout. Extract the payload zip root beside `LomaTunes.exe`:
+it provides `python\` (embedded CPython with `Lib\site-packages`),
+`python312.dll`, `vcruntime140.dll`, and `vcruntime140_1.dll` beside the
+executable, plus `licenses\`. `python-app\` (LomaTunes' own Python code)
+ships with the installer itself, not here.
 
 ## Layout
 
@@ -57,15 +71,17 @@ hash does not match.
 ## Licenses
 
 - CPython is redistributed under the Python Software Foundation License
-  Version 2; see `licenses/PSF-LICENSE.txt`. The PSF license agreement and
-  copyright notice travel with every copy.
+  Version 2; see `licenses/PSF-LICENSE.txt` and the full license text from
+  the embeddable distribution in `licenses/CPython-3.12.10-LICENSE.txt`. The
+  PSF license agreement and copyright notice travel with every copy.
 - yt-dlp (PyPI wheel) is under the Unlicense; see
   `licenses/yt-dlp-UNLICENSE.txt`.
 - Each additional Python library keeps its own license; the manifest for a
-  dependency set references the license file for every component in it.
+  dependency set references the license file for every component in it, and
+  `licenses/README.md` lists them all.
 
 ## Status
 
-Initial structure only. No dependency payload has been published yet, and the
-LomaTunes Windows installer does not download from this repository yet. The
-current installer remains fully offline.
+First payload published: `python-runtime-3.12.10-1`, the exact dependency
+set of the current offline installer, ready for the online installer to
+download and verify.
